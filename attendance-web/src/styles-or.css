@@ -1,0 +1,13 @@
+.or-kinds { display: flex; flex-wrap: wrap; gap: 6px; }
+.or-kind { display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 15px; cursor: pointer; }
+.or-kind:hover { color: var(--acc-strong); }
+.or-kind.on { background: var(--acc-bg); border-color: var(--acc); color: var(--acc-strong); font-weight: 600; }
+.or-kind:focus-visible { outline: none; box-shadow: var(--focus); }
+.or-n { min-width: 22px; padding: 0 6px; border-radius: 999px; background: var(--bad); color: #fff; font-size: 12px; font-weight: 600; text-align: center; }
+
+.oa-log { padding: 16px 20px; }
+.oa-log summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.oa-log summary::-webkit-details-marker { display: none; }
+.oa-log[open] summary { margin-bottom: 8px; }
+.oa-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.oa-by { text-align: end; white-space: nowrap; }

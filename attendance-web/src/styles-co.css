@@ -1,0 +1,41 @@
+/* Payroll / cost screen (owner) */
+.co-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 12px; }
+.co-nav button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.co-nav button:disabled { opacity: 0.4; cursor: default; }
+.co-nav button:focus-visible { outline: none; box-shadow: var(--focus); }
+.co-nav strong { min-width: 150px; text-align: center; }
+
+.co-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.co-export { margin-inline-start: auto; }
+.co-hint { margin: 10px 0 0; }
+
+.co-confirm { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--warn-bg); }
+.co-confirm p { margin: 6px 0; }
+
+.co-tile-net { border: 1px solid var(--acc); }
+
+.co-team { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.co-team:first-of-type { border-top: 0; }
+.co-team-top { display: flex; align-items: baseline; gap: 10px; }
+.co-team-net { margin-inline-start: auto; }
+.co-meter { height: 8px; margin: 8px 0 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.07); overflow: hidden; }
+.co-meter i { display: block; height: 100%; border-radius: 999px; background: var(--acc); }
+
+.co-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.co-filters input, .co-filters select { width: auto; flex: 1; min-width: 150px; margin: 0; }
+.co-count { margin-bottom: 4px; }
+
+.co-emp { padding: 14px 0; border-top: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 8px; }
+.co-emp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.co-emp-net { text-align: end; display: flex; flex-direction: column; }
+.co-emp-net strong { font-size: 18px; }
+.co-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.04); }
+.co-grid div { display: flex; flex-direction: column; gap: 2px; }
+.co-edit { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.co-edit input { margin: 6px 0; }
+.co-warn { margin: 4px 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); }
+
+@media (max-width: 560px) {
+  .co-grid { grid-template-columns: repeat(2, 1fr); }
+  .co-filters input, .co-filters select { min-width: 100%; }
+}

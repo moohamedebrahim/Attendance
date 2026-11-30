@@ -1,0 +1,35 @@
+/* Owner's page of one employee */
+.ep-title { margin: 12px 0 4px; }
+.ep-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 12px 0; }
+.ep-nav button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.ep-nav button:disabled { opacity: 0.4; cursor: default; }
+.ep-nav button:focus-visible { outline: none; box-shadow: var(--focus); }
+.ep-nav strong { min-width: 150px; text-align: center; }
+.ep-quick { justify-content: center; }
+
+.ep-cal { cursor: pointer; }
+.ep-cal:focus-visible { outline: none; box-shadow: var(--focus); }
+.ep-cal.sel { outline: 2px solid var(--acc); outline-offset: 1px; }
+.ep-keys { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; align-items: center; }
+.ep-keys span { display: inline-flex; align-items: center; gap: 5px; }
+.ep-key { display: inline-block; width: 16px; height: 16px; min-height: 0; padding: 0; border-radius: 5px; }
+
+.ep-day { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(0, 0, 0, 0.04); display: grid; gap: 6px; }
+.ep-day-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.ep-day-top .btn { margin-inline-start: auto; }
+
+.ep-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
+.ep-photo { all: unset; cursor: pointer; text-align: center; display: grid; gap: 4px; justify-items: center; }
+.ep-photo:focus-visible { box-shadow: var(--focus); border-radius: 8px; }
+
+.ep-warn { margin: 4px 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); }
+.ep-acc { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.ep-acc:first-of-type { border-top: 0; }
+.ep-acc p { margin: 2px 0 0; }
+.ep-confirm { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 8px; }
+
+.ep-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ep-viewer { background: var(--surface); border-radius: 12px; padding: 12px; max-width: 420px; width: 100%; text-align: center; }
+.ep-viewer-title { margin-bottom: 8px; font-weight: 600; }
+.ep-viewer img { width: 100%; border-radius: 8px; }
+.ep-viewer-actions { margin-top: 10px; justify-content: center; }

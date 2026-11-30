@@ -1,0 +1,71 @@
+/* Printable full report of the owner reports page (hidden on screen) */
+.rpt-sheet {
+  display: none;
+}
+
+@media print {
+  .rpt-screen {
+    display: none !important;
+  }
+
+  /* Always black on white, even when the dark theme is on, and never hidden by an older print rule */
+  .rpt-sheet,
+  .rpt-sheet * {
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .rpt-sheet {
+    display: block !important;
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .rpt-sheet .rpx-block {
+    margin-top: 16px;
+  }
+
+  .rpt-sheet .rpx-block h2 {
+    font-size: 15px;
+    margin: 0 0 6px;
+  }
+
+  .rpt-sheet .rpx-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    background: #fff !important;
+  }
+
+  .rpt-sheet .rpx-table th,
+  .rpt-sheet .rpx-table td {
+    border: 1px solid #999 !important;
+    padding: 4px 6px;
+    text-align: start;
+    background: #fff !important;
+  }
+
+  .rpt-sheet .rpx-table th {
+    background: #e5e7eb !important;
+  }
+
+  .rpt-sheet .rpx-table thead {
+    display: table-header-group;
+  }
+
+  .rpt-sheet .rpx-table tr {
+    break-inside: avoid;
+  }
+
+  .rpt-sheet .rpx-table tfoot td {
+    font-weight: 700;
+    background: #f3f4f6 !important;
+  }
+}

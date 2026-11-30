@@ -1,0 +1,29 @@
+/* Corrections page: the by-hand attendance form */
+
+.cr-form { display: grid; gap: 14px; }
+.cr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 640px) {
+  .cr-grid { grid-template-columns: 1fr; }
+}
+.cr-form label { display: block; margin-bottom: 6px; }
+.cr-form select,
+.cr-form input { width: 100%; }
+.cr-form .cr-time { text-align: center; }
+.cr-form .btn { width: auto; min-width: 180px; justify-self: start; }
+
+.cr-current {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--acc-bg);
+  font-size: 14px;
+}
+.cr-current small {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}

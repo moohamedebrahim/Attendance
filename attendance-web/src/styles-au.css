@@ -1,0 +1,14 @@
+.au { max-width: 960px; margin-inline: auto; }
+.au .card { max-width: none; }
+.au-search { margin-top: 12px; }
+.au-search input { width: 100%; }
+.au-day { margin: 20px 0 4px; font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+.au-row { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.au-day + .au-row { border-top: 0; }
+.au-time { color: var(--ink-soft); font-size: 13px; white-space: nowrap; padding-top: 2px; }
+.au-body { padding-inline-start: 12px; border-inline-start: 3px solid var(--line); line-height: 1.7; }
+.au-body.ok { border-color: var(--ok); }
+.au-body.bad { border-color: var(--bad); }
+.au-text::before { content: ' · '; color: var(--ink-soft); }
+.au-more { margin-top: 14px; }
+@media (max-width: 560px) { .au-row { grid-template-columns: 1fr; gap: 2px; } }

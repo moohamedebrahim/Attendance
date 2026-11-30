@@ -1,0 +1,5 @@
+.dx-cancelled { opacity: 0.7; }
+.dx-strike { text-decoration: line-through; }
+.dx-reason { margin: -4px 0 8px; padding-inline-start: 4px; }
+.dx-panel { margin: 4px 0 10px; padding: 10px 12px; background: var(--bad-bg); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+.dx-panel textarea { width: 100%; min-height: 70px; resize: vertical; }

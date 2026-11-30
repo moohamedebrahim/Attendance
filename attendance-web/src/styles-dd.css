@@ -1,0 +1,12 @@
+.dd-sum { margin: 12px 0 4px; padding: 10px 14px; border-radius: 12px; background: var(--bad-bg); color: var(--bad); }
+.dd-row { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.dd-sum + .dd-row { border-top: 0; }
+.dd-av { width: 40px; height: 40px; border-radius: 50%; background: var(--acc-bg); color: var(--acc-strong); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; }
+.dd-main { min-width: 0; }
+.dd-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.dd-amt { font-weight: 600; }
+.dd-more { margin-top: 10px; }
+@media (max-width: 560px) {
+  .dd-row { grid-template-columns: 40px 1fr; }
+  .dd-side { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+}

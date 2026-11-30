@@ -1,0 +1,37 @@
+.an-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.an-head h2 { margin: 0; }
+.an-nav { display: flex; align-items: center; gap: 8px; }
+.an-nav button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 18px; cursor: pointer; }
+.an-nav button:hover:not(:disabled) { color: var(--acc-strong); border-color: var(--acc); }
+.an-nav button:disabled { opacity: .4; cursor: default; }
+.an-nav button:focus-visible { outline: none; box-shadow: var(--focus); }
+.an-month { min-width: 120px; text-align: center; font-weight: 600; }
+
+.an-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 760px) { .an-tiles { grid-template-columns: repeat(2, 1fr); } }
+.an-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.an-tile span { color: var(--ink-soft); font-size: 13px; }
+.an-tile b { display: block; font-size: 24px; line-height: 1.3; margin-top: 2px; }
+.an-delta { display: block; font-size: 12px; margin-top: 4px; }
+.an-delta.up { color: var(--bad); }
+.an-delta.down { color: var(--ok); }
+.an-delta.same { color: var(--ink-soft); }
+
+.an-bars { display: flex; align-items: flex-end; gap: 8px; height: 190px; padding-top: 8px; }
+.an-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; }
+.an-val { font-size: 12px; height: 16px; line-height: 16px; }
+.an-bar { width: 100%; max-width: 44px; border-radius: 6px 6px 0 0; background: var(--acc); }
+.an-col.peak .an-bar { background: var(--acc-strong); }
+.an-col.off .an-bar { background: var(--grey-bg); }
+.an-lbl { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+@media (max-width: 560px) { .an-lbl { font-size: 10px; } .an-bars { gap: 4px; } }
+
+.an-row { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.an-row:first-of-type { border-top: 0; }
+.an-rank { color: var(--ink-soft); text-align: center; }
+.an-who { min-width: 0; }
+.an-meter { height: 6px; margin-top: 6px; border-radius: 999px; background: var(--line-soft); overflow: hidden; }
+.an-meter i { display: block; height: 100%; border-radius: 999px; background: var(--warn); }
+.an-stats { text-align: end; display: flex; flex-direction: column; gap: 2px; }
+.an-stats span { color: var(--ink-soft); font-size: 13px; }
+.an-more { margin-top: 10px; }

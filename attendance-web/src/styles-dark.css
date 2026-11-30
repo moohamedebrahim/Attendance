@@ -1,0 +1,125 @@
+/* Dark look for the places that have a colour written inside their own file.
+   Every rule starts with :root[data-theme='dark'], so it only works in the dark look and wins over the light rule. */
+
+/* Some files write var(--card, #fff): give them a real --card in both looks */
+:root { --card: var(--surface); }
+
+:root[data-theme='dark'] {
+  --card: var(--surface);
+}
+
+/* The pay slip is a paper sheet: it stays light (it is printed or saved as PDF) */
+:root[data-theme='dark'] .payslip {
+  --bg: #f8f9fb;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --ink-soft: #6b7280;
+  --line: #e5e7eb;
+  --line-soft: #eef0f3;
+  --acc: #4f6bed;
+  --acc-strong: #3d57d6;
+  --acc-bg: #eef1fd;
+  --ok: #1f7a50;
+  --ok-bg: #e8f6ef;
+  --warn: #8a5a0b;
+  --warn-bg: #fff6e0;
+  --bad: #c53a43;
+  --bad-bg: #fdeeee;
+  --grey: #374151;
+  --grey-bg: #eceef1;
+  color-scheme: light;
+  background: #ffffff;
+  color: #111;
+}
+@media print {
+  :root[data-theme='dark'] body { background: #fff; color: #111; }
+}
+
+/* Calendar days and dark pills (employee home) */
+:root[data-theme='dark'] .cal-day.dark,
+:root[data-theme='dark'] .pill.dark { background: #323b52; color: #e6e9f0; }
+:root[data-theme='dark'] .cal-day.off { background: #1c2333; color: #6f7a93; }
+:root[data-theme='dark'] .cal-day.none { color: #4a5368; }
+:root[data-theme='dark'] .cal-day.ok { color: #4cc38a; }
+
+/* Warning boxes of the employee home */
+:root[data-theme='dark'] .eh-warn { background: #2a2312; }
+:root[data-theme='dark'] .eh-warn.bad { background: #301a1d; }
+:root[data-theme='dark'] .sal-warn { background: var(--warn-bg); color: var(--warn); }
+
+/* Tables, photos and small details in styles-emp.css */
+:root[data-theme='dark'] table.moves th { border-bottom-color: var(--line-soft); }
+:root[data-theme='dark'] table.moves td { border-bottom-color: var(--line-soft); }
+:root[data-theme='dark'] .thumb { border-color: var(--line); }
+:root[data-theme='dark'] .photo-ph { background: #1c2333; }
+:root[data-theme='dark'] .namelink { color: var(--acc); }
+:root[data-theme='dark'] .bar-val { color: var(--ink); }
+:root[data-theme='dark'] .bar-lbl { color: var(--ink-soft); }
+:root[data-theme='dark'] .insight { background: var(--acc-bg); color: var(--acc-strong); }
+:root[data-theme='dark'] .switch-row { border-bottom-color: var(--line-soft); }
+:root[data-theme='dark'] .toggle .track { background: #3a4357; }
+:root[data-theme='dark'] .toggle .track::after { background: #ffffff; }
+:root[data-theme='dark'] .toggle input:checked + .track { background: #4f6bed; }
+:root[data-theme='dark'] .btn.danger:hover { background: #4a2326; }
+:root[data-theme='dark'] .pf-cam { border-color: var(--surface); }
+:root[data-theme='dark'] .ad-pt.black { box-shadow: 0 0 0 1px #6b7280; }
+
+/* Month chips (manager and reports) */
+:root[data-theme='dark'] .mv-chip.ok,
+:root[data-theme='dark'] .rp-chip.ok { background: var(--ok-bg); color: var(--ok); }
+:root[data-theme='dark'] .mv-chip.warn,
+:root[data-theme='dark'] .rp-chip.warn { background: var(--warn-bg); color: var(--warn); }
+:root[data-theme='dark'] .mv-chip.bad,
+:root[data-theme='dark'] .rp-chip.bad { background: var(--bad-bg); color: var(--bad); }
+
+/* Day groups of the manager calendar */
+:root[data-theme='dark'] .mg-daygroup.bad li { border-color: #6b2f35; }
+:root[data-theme='dark'] .mg-daygroup.warn li { border-color: #6b5320; }
+
+/* The grey panels and bars that were written as a see-through black: in the dark look they become see-through white */
+:root[data-theme='dark'] .ad-total,
+:root[data-theme='dark'] .bn-summary span,
+:root[data-theme='dark'] .bn-unrated,
+:root[data-theme='dark'] .co-grid,
+:root[data-theme='dark'] .ep-day,
+:root[data-theme='dark'] .pg-counts li,
+:root[data-theme='dark'] .rpt-grid,
+:root[data-theme='dark'] .tm-facts div { background: rgba(255, 255, 255, 0.06); }
+:root[data-theme='dark'] .co-meter,
+:root[data-theme='dark'] .mg-meter,
+:root[data-theme='dark'] .rpt-meter { background: rgba(255, 255, 255, 0.12); }
+:root[data-theme='dark'] .tm-row:hover,
+:root[data-theme='dark'] .rp-row:hover { background: rgba(255, 255, 255, 0.04); }
+
+/* More grey panels, found by looking at the selectors one by one */
+:root[data-theme='dark'] .dc-facts li,
+:root[data-theme='dark'] .mg-daybox,
+:root[data-theme='dark'] .mg-num,
+:root[data-theme='dark'] .mh-num,
+:root[data-theme='dark'] .tm-sum span,
+:root[data-theme='dark'] .pj-form,
+:root[data-theme='dark'] .rp-box,
+:root[data-theme='dark'] .rp-rating,
+:root[data-theme='dark'] .rq-reason,
+:root[data-theme='dark'] .eh-day { background: rgba(255, 255, 255, 0.06); }
+:root[data-theme='dark'] .mv-chip,
+:root[data-theme='dark'] .rp-chip { background: rgba(255, 255, 255, 0.1); }
+:root[data-theme='dark'] .rq-count { background: rgba(255, 255, 255, 0.12); }
+
+/* The yellow warning box of the requests page */
+:root[data-theme='dark'] .rq-warn { background: var(--warn-bg); color: var(--warn); border-color: #6b5320; }
+:root[data-theme='dark'] .rq-warn li { border-color: #6b5320; }
+
+
+/* Chart colours (used by components/Charts.jsx) */
+:root {
+  --chart-track: #eef0f4;
+  --chart-text: #1f2937;
+  --chart-text-soft: #6b7280;
+}
+:root[data-theme='dark'] {
+  --chart-track: #2b3142;
+  --chart-text: #e5e7eb;
+  --chart-text-soft: #9aa3b2;
+}

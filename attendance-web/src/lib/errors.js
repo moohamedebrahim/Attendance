@@ -1,0 +1,276 @@
+// The server answers with English messages. When the screen is in Arabic this turns the ones we know into Arabic.
+// An unknown message stays as the server wrote it.
+
+const EXACT = {
+  'Something went wrong': 'حدث خطأ ما',
+  'Cannot reach the server. Is it running?': 'تعذر الوصول إلى السيرفر. هل هو شغال؟',
+  'Internal server error': 'خطأ داخلي في السيرفر',
+  'Route not found': 'الصفحة المطلوبة غير موجودة',
+  'Invalid JSON body': 'البيانات المرسلة غير صالحة',
+  'Request body is too large': 'حجم البيانات المرسلة كبير جدًا',
+  'Invalid email or password': 'البريد الإلكتروني أو كلمة السر غير صحيحة',
+  'This email is already used': 'الإيميل ده مستخدم قبل كده',
+  'Email is not valid': 'الإيميل مش مكتوب صح',
+  'Current password is required to change the email': 'اكتب كلمة السر الحالية علشان تغيّر الإيميل',
+  'Password must be at least 8 characters': 'كلمة السر لازم تكون 8 حروف أو أرقام على الأقل',
+  'Password is too long (72 bytes max)': 'كلمة السر طويلة قوي',
+  'Password must include at least one letter and one number': 'كلمة السر لازم فيها حرف ورقم على الأقل',
+  'This password is too common. Choose another one': 'كلمة السر دي معروفة وسهلة التخمين، اختار غيرها',
+  'You do not have permission to do this': 'ليس لديك صلاحية لهذا الإجراء',
+  'Phone number can only have digits, spaces, + and -': 'رقم الهاتف يقبل أرقامًا ومسافات و + و - فقط',
+
+  // attendance
+  'Today is your weekly day off': 'اليوم إجازتك الأسبوعية',
+  'Today is a company holiday': 'اليوم إجازة رسمية للشركة',
+  'You are on an approved leave today': 'أنت في إجازة معتمدة اليوم',
+  'You already checked in today': 'سجّلت حضورك اليوم بالفعل',
+  'You already checked out today': 'سجّلت انصرافك اليوم بالفعل',
+  'You have not checked in today': 'لم تسجّل حضورك اليوم',
+  'The photo is not valid': 'الصورة غير صالحة',
+  'A photo is required to check in': 'لازم تلتقط صورة عشان تسجّل حضورك',
+  'No photo': 'لا توجد صورة',
+
+  // general
+  'Invalid id': 'رقم غير صالح',
+  'Invalid user id': 'رقم الموظف غير صالح',
+  'Invalid employee id': 'رقم الموظف غير صالح',
+  'Invalid loan id': 'رقم السلفة غير صالح',
+  'Invalid objection id': 'رقم الاعتراض غير صالح',
+  'Invalid rating id': 'رقم التقييم غير صالح',
+  'Not found': 'غير موجود',
+  'User not found': 'الموظف غير موجود',
+  'Employee not found': 'الموظف غير موجود',
+  'Loan not found': 'السلفة غير موجودة',
+  'Objection not found': 'الاعتراض غير موجود',
+  'Rating not found': 'التقييم غير موجود',
+  'Unknown status': 'حالة غير معروفة',
+  'Unknown group': 'مجموعة غير معروفة',
+  'limit must be a positive number': 'العدد لازم يكون رقمًا موجبًا',
+  'Month must look like 2026-10': 'الشهر لازم يكون بالشكل 2026-10',
+  'month must look like 2026-10': 'الشهر لازم يكون بالشكل 2026-10',
+  'Date must look like 2026-10-25': 'التاريخ لازم يكون بالشكل 2026-10-25',
+  'You cannot use a future month': 'لا يمكن اختيار شهر قادم',
+  'Note is too long (300 characters max)': 'الملاحظة طويلة (300 حرف كحد أقصى)',
+  'Reason is too long (300 characters max)': 'السبب طويل (300 حرف كحد أقصى)',
+  'Please write the reason': 'اكتب السبب من فضلك',
+  'Please write a reason': 'اكتب السبب من فضلك',
+  'This request was already decided': 'تم البتّ في هذا الطلب من قبل',
+  'This request was already handled': 'تم التعامل مع هذا الطلب من قبل',
+  'This request is waiting for the owner': 'هذا الطلب بانتظار المالك',
+  'Only a pending request can be cancelled': 'يمكن إلغاء الطلب المنتظر فقط',
+  'Only a waiting request can be cancelled': 'يمكن إلغاء الطلب المنتظر فقط',
+  'You can only decide requests from your own team': 'يمكنك البتّ في طلبات فريقك فقط',
+
+  // bonus and deduction
+  'Type must be bonus or deduction': 'النوع لازم يكون بونص أو خصم',
+  'You can only do this for people in your own department': 'يمكنك ذلك للموظفين في قسمك فقط',
+  'decision must be "approved" or "rejected"': 'القرار لازم يكون موافقة أو رفض',
+  'Point must be green, red or black': 'النقطة لازم تكون خضراء أو حمراء أو سوداء',
+
+  // objections and loans
+  'That day has not happened yet': 'هذا اليوم لم يأتِ بعد',
+  'There is no deduction on that day': 'لا يوجد خصم في هذا اليوم',
+  'You already objected to that day': 'اعترضت على هذا اليوم من قبل',
+  'Amount must be a whole number above 0': 'المبلغ لازم يكون رقمًا صحيحًا أكبر من صفر',
+  'You already have a loan that is waiting or not fully paid': 'عندك سلفة بانتظار القرار أو لم تُسدَّد بالكامل',
+
+  // ratings
+  'Stars must be a whole number from 1 to 5': 'النجوم لازم تكون رقمًا من 1 إلى 5',
+  'Please write the reason for this rating': 'اكتب سبب التقييم من فضلك',
+  'You cannot rate a future month': 'لا يمكن تقييم شهر قادم',
+  'You cannot rate yourself': 'لا يمكنك تقييم نفسك',
+  'You can only rate people in your own department': 'يمكنك تقييم موظفي قسمك فقط',
+  'The owner already decided on this rating, it cannot be changed': 'المالك قرّر في هذا التقييم بالفعل ولا يمكن تغييره',
+  'There is no pending bonus request on this rating': 'لا يوجد طلب بونص منتظر على هذا التقييم',
+
+  // attendance corrections
+  'Choose an employee': 'اختر موظفًا',
+  'You can only correct your own team': 'يمكنك تصحيح حضور فريقك فقط',
+  'The date cannot be in the future': 'التاريخ لا يمكن أن يكون في المستقبل',
+  'The time cannot be in the future': 'الوقت لا يمكن أن يكون في المستقبل',
+  'Check-out must be after check-in': 'وقت الانصراف لازم يكون بعد وقت الحضور',
+  'Please write the reason for the correction': 'اكتب سبب التصحيح من فضلك',
+
+  // settings
+  'You must be on the company network to check in': 'لازم تكون على شبكة الشركة عشان تسجّل حضورك',
+  'Allowed addresses must be a list': 'العناوين المسموحة لازم تكون قائمة',
+  'One of the addresses is not valid': 'أحد العناوين غير صالح',
+  'Add at least one address before turning this on': 'أضف عنوانًا واحدًا على الأقل قبل التفعيل',
+  'Rules are missing': 'القواعد غير موجودة',
+  'The very late limit must be bigger than the grace minutes': 'حد التأخير الكبير لازم يكون أكبر من دقائق السماح',
+  'Commitment levels are not valid': 'مستويات الالتزام غير صحيحة',
+  'Commitment bonus tiers are not valid': 'شرائح بونص الالتزام غير صحيحة',
+  'requirePhoto must be true or false': 'قيمة إلزام الصورة غير صحيحة',
+
+  // cost and month close
+  'You can only close a month that has ended': 'يمكن إقفال الشهر بعد انتهائه فقط',
+  'This month is already closed': 'هذا الشهر مُقفل بالفعل',
+
+  // passwords and sessions
+  'You must change your password first': 'لازم تغيّر كلمة السر أولًا',
+  'You cannot reset your own password': 'لا يمكنك إعادة ضبط كلمة سرك بنفسك من هنا',
+  'You can only do this for employees, not managers': 'يمكنك ذلك للموظفين فقط، وليس للمديرين',
+  'Current password is wrong': 'كلمة السر الحالية غير صحيحة',
+  'New password must be different from the current one': 'كلمة السر الجديدة لازم تختلف عن الحالية',
+  'Current and new password are required': 'اكتب كلمة السر الحالية والجديدة',
+  'Email and password are required': 'اكتب البريد الإلكتروني وكلمة السر',
+  'Please log in first': 'سجّل الدخول أولًا',
+  'Session expired, please log in again': 'انتهت الجلسة، سجّل الدخول من جديد',
+  'Account not found or disabled': 'الحساب غير موجود أو معطّل',
+
+
+  // feedback
+  'The owner does not send messages': 'المالك لا يرسل رسائل',
+  'Choose what kind of message this is': 'اختر نوع الرسالة',
+  'Subject must be 3 to 80 characters': 'الموضوع لازم يكون من 3 إلى 80 حرفًا',
+  'Message must be 5 to 1000 characters': 'الرسالة لازم تكون من 5 إلى 1000 حرف',
+  'Choose who to send it to': 'اختر الجهة التي سترسل لها',
+  'You have no department manager to send to. Send it to the owner': 'ليس لك مدير قسم، أرسلها للمالك',
+  'Message not found': 'الرسالة غير موجودة',
+  'Reply must be 1 to 500 characters': 'الرد لازم يكون من 1 إلى 500 حرف',
+  'This message already has a reply': 'تم الرد على هذه الرسالة من قبل',
+
+
+  // correction requests
+  'The owner does not send requests': 'المالك لا يرسل طلبات',
+  'You can only ask to correct the last 14 days': 'يمكنك طلب تصحيح آخر 14 يومًا فقط',
+  'You already have a waiting request for this day': 'عندك طلب منتظر لهذا اليوم بالفعل',
+  'You already have 5 waiting requests': 'عندك 5 طلبات منتظرة، انتظر القرار فيها أولًا',
+  'Request not found': 'الطلب غير موجود',
+
+
+  'You can only open your own payslip': 'تقدر تفتح كشف مرتبك أنت بس',
+  'The owner has no payslip': 'المالك ليس له كشف مرتب',
+  'This month has not started yet': 'الشهر ده لسه ما بدأش',
+
+  'Overtime is not turned on': 'الأوفرتايم مش مفعّل',
+  'Overtime is not available for your shift': 'الأوفرتايم مش متاح لورديتك',
+  'Ask for overtime before your shift ends': 'اطلب الأوفرتايم قبل ما ورديتك تخلص',
+  'Overtime is shorter than the minimum': 'مدة الأوفرتايم أقل من الحد الأدنى',
+  'Overtime is longer than the daily maximum': 'مدة الأوفرتايم أكتر من الحد الأقصى في اليوم',
+  'You already asked for overtime today': 'إنت طلبت أوفرتايم النهارده قبل كده',
+  'No active overtime': 'مفيش أوفرتايم شغّال',
+  'Overtime not found': 'الأوفرتايم مش موجود',
+  'Only a running overtime can be cancelled': 'مينفعش تلغي إلا أوفرتايم شغّال',
+
+
+  'Ask for remote work at least one day ahead': 'اطلب الشغل من بره قبلها بيوم على الأقل',
+  'Remote work can be requested up to 14 days ahead': 'تقدر تطلب الشغل من بره لحد 14 يوم قدام',
+  'You already have a remote work request for that day': 'عندك طلب شغل من بره في اليوم ده',
+  'Please write your report (at least 10 characters)': 'اكتب التقرير (10 حروف على الأقل)',
+  'Report is too long (2000 characters max)': 'التقرير طويل (الحد الأقصى 2000 حرف)',
+  'This day is outside the time allowed for the report': 'اليوم ده خارج المدة المسموحة لكتابة التقرير',
+  'No approved remote work on that day': 'مفيش شغل من بره معتمد في اليوم ده',
+  'Write your daily report before checking out': 'اكتب تقرير اليوم قبل ما تسجّل انصرافك',
+  'This day has passed': 'اليوم ده عدّى',
+  'This request can no longer be cancelled': 'الطلب ده ما ينفعش يتلغي دلوقتي',
+  'Remote work request not found': 'طلب الشغل من بره مش موجود',
+  'Invalid request id': 'رقم الطلب غلط',
+
+
+    'That day does not need a decision': 'اليوم ده مش محتاج قرار',
+  'That day was already decided': 'اليوم ده اتقرر فيه بالفعل',
+  'Wait for the department manager opinion first': 'استنى رأي مدير القسم الأول',
+  'You can only give an opinion about your own team': 'تقدر تبدي رأيك على فريقك بس',
+  // added later: departments, leaves, permissions, files, notes, remote work proofs
+  'A department with this name already exists': 'فيه قسم بنفس الاسم',
+  'Department not found': 'القسم مش موجود',
+  'Manager not found': 'المدير مش موجود',
+  'Invalid department id': 'رقم القسم غلط',
+  'Invalid leave id': 'رقم الإجازة غلط',
+  'Invalid permission id': 'رقم الإذن غلط',
+  'Invalid overtime id': 'رقم الأوفرتايم غلط',
+  'Invalid note id': 'رقم الملاحظة غلط',
+  'Leave request not found': 'طلب الإجازة مش موجود',
+  'Permission not found': 'الإذن مش موجود',
+  'Note not found': 'الملاحظة مش موجودة',
+  'Please write the note': 'اكتب الملاحظة',
+  'The note is too long (1000 characters max)': 'الملاحظة طويلة (الحد الأقصى 1000 حرف)',
+  'kind must be note, warning or praise': 'نوع الملاحظة لازم يكون ملاحظة أو تحذير أو إنجاز',
+  'You can only see the notes of your own team': 'تقدر تشوف ملاحظات فريقك بس',
+  'You can only delete your own notes': 'تقدر تمسح الملاحظات اللي كتبتها إنت بس',
+  'Name must be at least 2 characters': 'الاسم لازم يكون حرفين على الأقل',
+  'Name is too long (60 characters max)': 'الاسم طويل (الحد الأقصى 60 حرف)',
+  'Company ID must be up to 30 characters': 'رقم الموظف لازم يكون 30 حرف أو أقل',
+  'This company ID is already used': 'رقم الموظف ده مستخدم قبل كده',
+  'Hire date cannot be in the future': 'تاريخ التعيين مينفعش يكون في المستقبل',
+  'Hire date must be a valid date': 'تاريخ التعيين مش صحيح',
+  'You cannot disable your own account': 'مينفعش تعطّل حسابك بنفسك',
+  'Nothing to change': 'مفيش حاجة تتغيّر',
+  'Accept the photo notice before you check in': 'وافق على إشعار التصوير الأول قبل ما تسجّل حضورك',
+  'No picture': 'مفيش صورة',
+  'The picture must be a small JPEG': 'الصورة لازم تكون JPEG صغيرة',
+  'File name is required': 'اسم الملف مطلوب',
+  'File not found': 'الملف مش موجود',
+  'The file is not valid': 'الملف مش صالح',
+  'The file must be up to 2 MB': 'الملف لازم يكون 2 ميجا أو أقل',
+  'The file does not match its type': 'الملف مش من النوع اللي اتقال عليه',
+  'This file type is not allowed. Use PDF, image, Word, Excel or text': 'نوع الملف ده مش مسموح. ارفع PDF أو صورة أو Word أو Excel أو نص',
+  'Dates must look like 2026-10-25': 'التواريخ لازم تكون بالشكل 2026-10-25',
+  'year must look like 2026': 'السنة لازم تكون بالشكل 2026',
+  'End date cannot be before the start date': 'تاريخ النهاية مينفعش يكون قبل تاريخ البداية',
+  'Start date cannot be in the past': 'تاريخ البداية مينفعش يكون في الماضي',
+  'The date cannot be in the past': 'التاريخ مينفعش يكون في الماضي',
+  'The end time must be after the start time': 'وقت النهاية لازم يكون بعد وقت البداية',
+  'The range is too long': 'الفترة طويلة أوي',
+  'There are no working days in this range': 'مفيش أيام شغل في الفترة دي',
+  'You already have a leave request on these days': 'عندك طلب إجازة في الأيام دي',
+  'You already have a permission at these hours': 'عندك إذن في الساعات دي',
+  'You are on an approved leave that day': 'إنت في إجازة معتمدة في اليوم ده',
+  'That day is a company holiday': 'اليوم ده إجازة رسمية للشركة',
+  'That day is your weekly day off': 'اليوم ده إجازتك الأسبوعية',
+  'Unknown bonus status': 'حالة البونص مش معروفة',
+  'Validation failed': 'البيانات اللي كتبتها مش صحيحة',
+  'This month is closed': 'الشهر ده مقفول',
+  'This month is not closed': 'الشهر ده مش مقفول',
+  'There is no proof to review': 'مفيش إثبات يتراجع',
+  'This proof was already reviewed': 'الإثبات ده اتراجع قبل كده',
+  'Your proof for that day was already reviewed': 'الإثبات بتاعك لليوم ده اتراجع قبل كده',
+  'Please write why the proof is rejected': 'اكتب سبب رفض الإثبات',
+  'You can only review the proof of your own team': 'تقدر تراجع إثبات فريقك بس',
+  'You must tick "I know and I agree"': 'لازم تعلّم على "أنا عارف وموافق"',
+
+  'The section title must be 2 to 40 characters': 'عنوان القسم لازم يكون من حرفين لـ 40 حرف',
+  'Please write the section text': 'اكتب محتوى القسم',
+  'The section text is too long (1000 characters max)': 'المحتوى طويل، الحد الأقصى 1000 حرف',
+  'You can add up to 10 sections': 'تقدر تضيف لحد 10 أقسام، امسح واحد الأول',
+  'Section not found': 'القسم مش موجود',
+  'This day already has a check-out': 'اليوم ده فيه انصراف متسجّل بالفعل',
+  'There is no attendance on that day': 'مفيش حضور متسجّل في اليوم ده',
+  'Please write a note for the employee when rejecting': 'اكتب ملاحظة للموظف عند الرفض',
+};
+
+const PATTERNS = [
+  [/^A permission is at least (\d+) minutes$/, 'أقل مدة للإذن $1 دقيقة'],
+  [/^A permission is at most (\S+) hours\. For longer, ask for a leave$/, 'أقصى مدة للإذن $1 ساعة. لو أكتر اطلب إجازة'],
+  [/^Requests longer than (\d+) working days need the owner's approval$/, 'الطلبات الأطول من $1 أيام شغل محتاجة موافقة المالك'],
+  [/^You already used your (\d+) permissions for (\S+)$/, 'إنت استخدمت $1 إذن لشهر $2 بالفعل'],
+  [/^You can keep up to (\d+) files\. Delete one first$/, 'تقدر تحتفظ بحد أقصى $1 ملفات. امسح واحد الأول'],
+  [/^(.+) manages (.+)\. Change that department's manager first$/, '$1 مدير قسم $2. غيّر مدير القسم ده الأول'],
+  [/^Not enough leave balance for (\d+): you asked for (\d+) days? but only (-?\d+) (?:is|are) left$/, 'رصيد الإجازات مش كفاية لسنة $1: طلبت $2 يوم والمتبقي $3 بس'],
+  [/^Amount must be a number from 1 to (\d+)$/, 'المبلغ لازم يكون رقمًا من 1 إلى $1'],
+  [/^Bonus must be a number from 0 to (\d+)$/, 'البونص لازم يكون رقمًا من 0 إلى $1'],
+  [/^A loan can be at most (\S+) times your salary$/, 'السلفة لا تزيد عن $1 أضعاف مرتبك'],
+  [/^Installments must be from 1 to (\d+) months$/, 'عدد الأقساط من 1 إلى $1 شهرًا'],
+  [/^You can only object to the last (\d+) days$/, 'يمكنك الاعتراض على آخر $1 يومًا فقط'],
+  [/^Too many failed attempts\. Try again in (\d+) minutes?$/, 'محاولات خاطئة كثيرة. حاول بعد $1 دقيقة'],
+  [/^(\w+) must be a whole number from (\d+) to (\d+)$/, 'قيمة غير صحيحة ($1): لازم تكون رقمًا صحيحًا من $2 إلى $3'],
+  [/^You can send up to (\d+) messages every 24 hours$/, 'يمكنك إرسال $1 رسائل كحد أقصى كل 24 ساعة'],
+  [/^Amount must be a whole number from 0 to (\d+)$/, 'المبلغ لازم يكون رقم صحيح من 0 إلى $1'],
+  [/^You already have (\d+) waiting requests$/, 'عندك $1 طلبات منتظرة، انتظر القرار فيها أولًا'],
+  [/^You can only ask to correct the last (\d+) days$/, 'يمكنك طلب تصحيح آخر $1 يومًا فقط'],
+  [/^(\d+) days are waiting for a decision\. Decide them before closing the month$/, 'فيه $1 يوم مستنيين قرار. اتخذ القرار قبل ما تقفل الشهر'],
+];
+
+function isArabic() {
+  try { return localStorage.getItem('attendance_lang') !== 'en'; } catch { return true; }
+}
+
+export function localizeError(message) {
+  if (!isArabic() || typeof message !== 'string') return message;
+  if (EXACT[message]) return EXACT[message];
+  for (const [re, text] of PATTERNS) {
+    if (re.test(message)) return message.replace(re, text);
+  }
+  return message;
+}

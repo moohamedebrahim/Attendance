@@ -1,0 +1,9 @@
+/* Owner home: the two tabs and the latest movements as cards */
+.hm-tabs { margin: 0; }
+
+.hm-mv { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.hm-mv:first-of-type { border-top: 0; }
+.hm-mv-ph { width: 44px; height: 44px; flex: none; display: grid; place-items: center; }
+.hm-mv-none { color: var(--ink-soft); }
+.hm-mv-main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.hm-mv-main strong { overflow-wrap: anywhere; }

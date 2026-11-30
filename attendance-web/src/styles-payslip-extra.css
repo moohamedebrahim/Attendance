@@ -1,0 +1,37 @@
+/* Payslip page: toolbar in one row, same width as the sheet, calm zero boxes, pending note, badge, signature name */
+.ps-wrap { width: 100%; max-width: 960px; margin-inline: auto; }
+.ps-wrap .ps-actions { display: block; }
+.ps-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ps-bar select { flex: 1; min-width: 180px; margin: 0; }
+.ps-bar .btn { width: auto; margin: 0; }
+.ps-wrap .ps-actions p { margin: 10px 0 0; }
+
+.payslip .slip-box { align-items: center; text-align: center; }
+.payslip .slip-box.zero { background: #fff; border-color: #e5e7eb; }
+.payslip .slip-box.zero strong { color: #6b7280; }
+
+.slip-badge { display: inline-block; margin-inline-start: 10px; padding: 2px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); color: #fff; font-size: 13px; font-weight: 600; }
+.slip-warn { margin: 12px 0; padding: 10px 14px; border-radius: 12px; background: #fff7e0; color: #8a5a00; font-size: 14px; }
+.slip-sign small { display: block; margin-top: 4px; color: #374151; font-size: 13px; }
+
+
+
+/* Payslip toolbar: back, month switcher in the middle, print */
+.ps-bar { justify-content: space-between; }
+.ps-month { display: flex; align-items: center; gap: 6px; padding: 4px; border: 1px solid #e5e7eb; border-radius: 999px; background: #fff; }
+.ps-month strong { min-width: 130px; text-align: center; font-size: 15px; }
+.ps-month button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--acc-bg, #eef0fd); color: var(--acc-strong, #3b4fc4); font-size: 20px; line-height: 1; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.ps-month button:hover:not(:disabled) { background: var(--acc, #4f6bed); color: #fff; }
+.ps-month button:disabled { opacity: 0.35; cursor: default; }
+.ps-print { display: inline-flex; align-items: center; gap: 8px; }
+.ps-wrap .ps-actions p { text-align: center; }
+
+/* Save PDF and Print side by side */
+.ps-buttons { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 560px) {
+  .ps-buttons { flex-basis: 100%; }
+  .ps-buttons .btn { flex: 1; justify-content: center; }
+}
+@media (max-width: 560px) {
+  .ps-month { order: 3; flex-basis: 100%; justify-content: space-between; }
+}

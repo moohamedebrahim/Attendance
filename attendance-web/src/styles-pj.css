@@ -1,0 +1,47 @@
+/* Profile: the projects card. Every class starts with pj- so no other screen can change them. */
+
+.pj-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.pj-head h2 { margin: 0; }
+
+.pj-add { display: inline-flex; align-items: center; gap: 6px; }
+.pj-add span { font-size: 18px; line-height: 1; font-weight: 700; }
+
+.pj-form {
+  margin: 8px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.03);
+}
+.pj-form h3 { margin: 0 0 10px; font-size: 16px; }
+
+.pj-item {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.pj-item-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.pj-name { font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.pj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 4px;
+}
+.pj-desc {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pj-item .actions { margin-top: 10px; align-items: center; }

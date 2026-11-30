@@ -1,0 +1,31 @@
+/* Managers list and the page of one manager (owner) */
+.mg-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.mg-filters input, .mg-filters select { width: auto; flex: 1; min-width: 160px; margin: 0; }
+
+.mg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.mg-card { text-align: start; font: inherit; color: inherit; cursor: pointer; display: grid; gap: 8px; align-content: start; }
+.mg-card:hover { border-color: var(--acc); }
+.mg-card:focus-visible, .mg-emp:focus-visible { outline: none; box-shadow: var(--focus); }
+.mg-card.off { opacity: 0.7; }
+.mg-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mg-top strong { font-size: 16px; }
+
+.mg-commit { display: flex; align-items: center; gap: 10px; }
+.mg-meter { flex: 1; height: 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.07); overflow: hidden; }
+.mg-meter i { display: block; height: 100%; border-radius: 999px; }
+.mg-meter i.lv-good { background: var(--ok); }
+.mg-meter i.lv-average { background: var(--warn); }
+.mg-meter i.lv-poor { background: var(--bad); }
+
+.mg-title { margin: 12px 0 4px; }
+
+.mg-emp { display: grid; gap: 8px; width: 100%; padding: 14px 0; border: 0; border-top: 1px solid var(--line-soft); background: none; text-align: start; font: inherit; color: inherit; cursor: pointer; }
+.mg-emp:hover strong { color: var(--acc-strong); }
+.mg-pend { color: var(--warn); font-weight: 600; }
+
+.mg-op { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.mg-op > div { flex: 1; min-width: 200px; overflow-wrap: anywhere; }
+
+@media (max-width: 560px) {
+  .mg-filters input, .mg-filters select { min-width: 100%; }
+}

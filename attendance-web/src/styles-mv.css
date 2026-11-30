@@ -1,0 +1,23 @@
+/* Month view: summary chips and the day table */
+
+.mv-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 13px;
+}
+.mv-chip.ok { background: #e3f5ec; color: #19734a; }
+.mv-chip.warn { background: #fff3d6; color: #8a5a00; }
+.mv-chip.bad { background: #fde6e7; color: #b3262e; }
+.mv-chip.zero { opacity: 0.45; }
+
+.days-table tr.is-today td { background: var(--acc-bg); }
+.days-table tr.dim td { opacity: 0.55; }

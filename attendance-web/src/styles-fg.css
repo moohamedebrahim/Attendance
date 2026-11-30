@@ -1,0 +1,15 @@
+.fg-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 12px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--line-soft); }
+.fg-main { min-width: 0; flex: 1 1 240px; }
+.fg-meta { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+.fg-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fg-custom { display: flex; align-items: center; gap: 10px; width: 100%; flex-wrap: wrap; }
+.fg-native { width: auto; min-width: 150px; margin: 0; padding: 9px 12px; font: inherit; font-size: 16px; font-weight: 700; }
+.fg-all { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: var(--acc-bg); }
+.fg-all p { margin: 0 0 8px; }
+.bad-text { color: var(--bad); }
+.cr-review { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--warn-bg); }
+.cr-review p { margin: 6px 0; }
+@media (max-width: 560px) {
+  .fg-side { width: 100%; }
+  .fg-side .btn { flex: 1; }
+}

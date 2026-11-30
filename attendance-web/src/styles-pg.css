@@ -1,0 +1,7 @@
+.pg-card { border: 1px solid var(--bad); }
+.pg-card h2 { color: var(--bad); }
+.pg-counts { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.pg-counts li { padding: 5px 12px; border-radius: 999px; background: rgba(0, 0, 0, 0.05); font-size: 13px; }
+.pg-steps { display: grid; gap: 14px; margin-top: 12px; }
+.pg-step { display: grid; gap: 8px; padding: 14px; border-radius: 12px; background: var(--bad-bg); }
+.pg-step p { margin: 0; }

@@ -1,0 +1,27 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+
+# Uploaded and generated files
+attendance-server/uploads/
+attendance-server/photos/
+*.log
+
+# Local backups and one-off scripts
+backup/
+backups/
+attendance-web/css-backup/
+attendance-server/scripts/clear-photos.js
+attendance-server/scripts/reset-owner-password.js
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

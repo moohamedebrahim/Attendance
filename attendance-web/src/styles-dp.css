@@ -1,0 +1,13 @@
+/* Departments (owner) */
+.dp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dp-head h2 { margin: 0; }
+.dp-count { margin: 6px 0 12px; }
+.dp-warn { color: var(--warn); font-weight: 600; }
+.dp-panel { margin: 0 0 14px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+.dp-item { padding: 14px 0; border-top: 1px solid var(--line-soft); }
+.dp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+.dp-top strong { font-size: 16px; }
+.dp-confirm { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--warn-bg); }
+.dp-confirm p { margin: 4px 0; }
+.dp-danger { background: var(--bad-bg); }
+.dp-foot p { margin: 6px 0 0; }

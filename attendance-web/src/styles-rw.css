@@ -1,0 +1,10 @@
+.rw-item { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.rw-item:first-of-type { border-top: 0; }
+.rw-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.rw-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rw-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.rw-text { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rw-file { margin: 6px 0 8px; }
+.rw-file .btn { max-width: 100%; overflow-wrap: anywhere; }
+.rw-panel { margin-top: 10px; padding: 10px 12px; background: var(--bad-bg); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+.rw-panel textarea { width: 100%; min-height: 80px; resize: vertical; }

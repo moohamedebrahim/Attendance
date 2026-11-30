@@ -1,0 +1,16 @@
+/* Employee check-in page: the running timer. Every class starts with ck- so no other screen can change them. */
+
+.ck-timer {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--acc-bg);
+  text-align: center;
+}
+.ck-timer-num {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--acc-strong);
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}

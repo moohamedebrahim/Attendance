@@ -1,0 +1,117 @@
+/* Manager home: calendar key, today ring, day list, photo viewer */
+
+.cal-day.today {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+  font-weight: 700;
+}
+.cal-day.sel {
+  box-shadow: 0 0 0 3px var(--acc-bg), 0 0 0 5px var(--acc-strong);
+}
+.cal-grid .cal-day[role='button'] { cursor: pointer; }
+.cal-grid .cal-day[role='button']:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.mg-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+.mg-key li { display: inline-flex; align-items: center; gap: 6px; }
+.mg-key .mg-sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: auto;
+  border-radius: 4px;
+  cursor: default;
+}
+.mg-key .mg-sw-today {
+  background: transparent;
+  outline: 2px solid var(--acc);
+  outline-offset: 1px;
+}
+
+.mg-hint { margin: 12px 0 0; }
+
+.mg-daybox {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.04);
+}
+.mg-daybox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.mg-daybox h3 { margin: 0; font-size: 15px; }
+.mg-daygroup { margin-top: 10px; }
+.mg-daygroup small {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-soft);
+}
+.mg-daygroup ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mg-daygroup li {
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.mg-daygroup.bad li { border-color: #f3b9bd; }
+.mg-daygroup.warn li { border-color: #efd08a; }
+
+.mg-thumb {
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: zoom-in;
+}
+.mg-thumb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.mg-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.75);
+}
+.mg-lightbox-box {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+}
+.mg-lightbox-title { margin-bottom: 8px; font-weight: 600; }
+.mg-lightbox-box img {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}

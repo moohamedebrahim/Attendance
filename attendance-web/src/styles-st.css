@@ -1,0 +1,33 @@
+.st .card.wide { max-width: none; }
+.st-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; margin-top: 8px; }
+@media (max-width: 640px) { .st-grid { grid-template-columns: 1fr; } }
+.st-field label { display: block; margin-bottom: 6px; }
+.st-input { position: relative; }
+.st-input input { width: 100%; padding-inline-end: 64px; }
+.st-unit { position: absolute; inset-inline-end: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 13px; pointer-events: none; }
+.st-field p { margin: 4px 0 0; }
+
+.sw-side { display: flex; align-items: center; gap: 8px; }
+.sw-state { min-width: 46px; font-size: 13px; color: var(--ink-soft); }
+.sw-state.on { color: var(--ok); font-weight: 600; }
+
+.st-ot { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--acc-bg); }
+.st-ot.st-off { background: var(--grey-bg); opacity: .8; }
+.st-ot p { margin: 0 0 8px; }
+.st-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); display: inline-block; }
+
+.st-tier { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; margin-top: 8px; }
+.st-tier-head { color: var(--ink-soft); font-size: 13px; margin-top: 12px; }
+.st-add { margin-top: 12px; }
+
+.st-adv summary { cursor: pointer; list-style: none; }
+.st-adv summary::-webkit-details-marker { display: none; }
+.st-adv[open] summary { margin-bottom: 8px; }
+
+.st-bar { position: sticky; bottom: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; background: var(--surface); border: 1px solid var(--acc); border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+
+.st-modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, .45); }
+.st-dialog { width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; padding: 22px; border-radius: 16px; background: var(--surface); box-shadow: 0 20px 50px rgba(0, 0, 0, .25); }
+.st-dialog h2 { margin-top: 0; }
+.st-changes { margin: 12px 0 16px; padding-inline-start: 20px; }
+.st-changes li { margin: 4px 0; }

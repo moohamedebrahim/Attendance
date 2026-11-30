@@ -1,0 +1,38 @@
+.fbx-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+.fbx-tab { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 14px; cursor: pointer; }
+.fbx-tab.on { background: var(--acc-bg); border-color: var(--acc); color: var(--acc-strong); font-weight: 600; }
+.fbx-tab:focus-visible { outline: none; box-shadow: var(--focus); }
+.fbx-count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--line); font-size: 12px; text-align: center; }
+.fbx-tab.on .fbx-count { background: var(--acc); color: #fff; }
+
+.fbx-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 28px 16px; text-align: center; }
+.fbx-empty-icon { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-bg); color: var(--acc-strong); font-size: 22px; }
+
+.fbx-item { border-top: 1px solid var(--line-soft); margin-top: 8px; padding-top: 8px; }
+.fbx-item.unread { border-inline-start: 3px solid var(--acc); padding-inline-start: 10px; }
+.fbx-head { display: flex; align-items: flex-start; gap: 12px; padding: 8px 0; cursor: pointer; border-radius: 8px; }
+.fbx-head:hover { background: var(--bg); }
+.fbx-head:focus-visible { outline: none; box-shadow: var(--focus); }
+.fbx-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-bg); color: var(--acc-strong); font-weight: 700; flex: none; }
+.fbx-main { flex: 1; min-width: 0; }
+.fbx-who { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fbx-dept { padding: 0 8px; border-radius: 999px; background: var(--grey-bg); color: var(--grey); font-size: 12px; }
+.fbx-when { margin: 0; }
+.fbx-subject { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.fbx-subject .fb-new { font-weight: 700; }
+.fbx-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grey); flex: none; }
+.fbx-dot.bad { background: var(--bad); }
+.fbx-dot.warn { background: #e0a82e; }
+.fbx-dot.ok { background: var(--ok); }
+.fbx-kind { font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+.fbx-preview { margin: 4px 0 0; color: var(--ink-soft); font-size: 14px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.fbx-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
+.fbx-arrow { color: var(--ink-soft); font-size: 12px; }
+
+.fbx-open { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 12px; }
+.fbx-box { padding: 10px 12px; border-radius: 10px; background: var(--acc-bg); }
+.fbx-box.reply { background: var(--ok-bg); }
+.fbx-box p { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.fbx-label { font-size: 12px; color: var(--ink-soft); margin-bottom: 4px; }
+.fbx-reply label { margin-top: 0; }
+.fbx-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }

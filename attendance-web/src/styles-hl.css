@@ -1,0 +1,16 @@
+.hl-card { max-width: none; }
+.hl-actions { margin-top: 12px; }
+.hl-form { margin-top: 14px; padding: 14px; border-radius: 12px; background: var(--acc-bg); }
+.hl-fields { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 12px; margin-bottom: 12px; }
+@media (max-width: 720px) { .hl-fields { grid-template-columns: 1fr; } }
+.hl-pick { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line-soft); cursor: pointer; }
+.hl-pick span:nth-of-type(1) { flex: 1; }
+.hl-pick.hl-exists { opacity: .55; cursor: default; }
+.hl-pick input { width: auto; }
+.hl-form .btn { margin-top: 10px; }
+.hl-month h3 { margin: 18px 0 4px; font-size: 15px; color: var(--ink-soft); }
+.hl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line-soft); }
+.hl-month h3 + .hl-row { border-top: 0; }
+.hl-info { min-width: 0; }
+.hl-info .pill { margin-inline-start: 8px; }
+.hl-past { opacity: .55; }

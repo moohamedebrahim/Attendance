@@ -1,0 +1,6 @@
+.subnav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+.sn-btn { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 14px; cursor: pointer; }
+.sn-btn:hover { color: var(--acc-strong); }
+.sn-btn.on { background: var(--acc-bg); border-color: var(--acc); color: var(--acc-strong); font-weight: 600; }
+.sn-btn:focus-visible { outline: none; box-shadow: var(--focus); }
+.sn-n { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--bad); color: #fff; font-size: 12px; font-weight: 600; text-align: center; }

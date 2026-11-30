@@ -1,0 +1,117 @@
+/* Decisions page */
+
+.dc-item {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.dc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dc-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--acc-bg);
+  color: var(--acc-strong);
+  font-weight: 700;
+}
+.dc-main { flex: 1; min-width: 0; }
+.dc-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.dc-meta {
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.dc-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dc-facts li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+}
+
+.dc-opinion {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--acc-bg);
+  font-size: 14px;
+}
+.dc-req {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  font-size: 14px;
+}
+.dc-state { margin-top: 10px; }
+.dc-state:empty { display: none; }
+
+.dc-form,
+.dc-answer {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.dc-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .dc-choices { grid-template-columns: 1fr; }
+}
+.dc-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.dc-choice small { color: var(--ink-soft); font-size: 12px; }
+.dc-choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dc-choice[aria-pressed='true'] {
+  border-color: var(--acc);
+  background: var(--acc-bg);
+  color: var(--acc-strong);
+}
+.dc-choice[aria-pressed='true'] small { color: inherit; }
+
+.dc-amount {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.dc-hint { margin: 0; color: var(--ink-soft); font-size: 13px; }
+.dc-recent { border-top: 1px solid var(--line-soft); padding: 4px 0; }
+.dc-recent:first-of-type { border-top: 0; }
+.dc-recent .line { align-items: center; }
+.dc-recent-side { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.dc-recent .dc-form { padding-bottom: 12px; }
+.or-n.grey { background: var(--grey); }

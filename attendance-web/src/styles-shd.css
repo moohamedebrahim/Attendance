@@ -1,0 +1,19 @@
+/* The "More" menu on a wide screen (manager's department view): a panel that drops down under the top bar.
+   On phones the menu keeps its bottom sheet look from styles.css. */
+@media (min-width: 641px) {
+  .more-sheet.desk {
+    position: absolute;
+    top: 100%;
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: min(1100px, calc(100% - 32px));
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    max-height: none;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  }
+}
